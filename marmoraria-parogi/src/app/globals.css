@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────
+   PAROGI · DESIGN SYSTEM
+   Conceito: a natureza esculpida em arquitetura.
+   Paleta mineral: branco de chapa, travertino, pedra, grafite, basalto.
+   Sem dourado imposto: o acento é o tom de veio oxidado, usado só em marcadores.
+   ─────────────────────────────────────────────────────────── */
+
+:root {
+  /* Superfícies */
+  --c-chalk: #faf9f6;
+  --c-mineral: #f1eee8;
+  --c-sand: #ddd4c6;
+  --c-stone: #6c6964;
+  --c-slate: #545753;
+  --c-graphite: #1d1f1e;
+  --c-basalt: #121413;
+  /* Acento (marcadores, numeração, foco) */
+  --c-vein: #6f5739;
+  --c-vein-light: #c7ae8d;
+  /* Linhas */
+  --c-line: rgb(29 31 30 / 0.14);
+  --c-line-inv: rgb(241 238 232 / 0.16);
+
+  /* Escala tipográfica fluida (360 → 1440) */
+  --fs-mega: clamp(3.2rem, 1.1rem + 9.4vw, 10.5rem);
+  --fs-display: clamp(2.6rem, 1.4rem + 5.4vw, 6.6rem);
+  --fs-h2: clamp(2.1rem, 1.3rem + 3.4vw, 4.6rem);
+  --fs-h3: clamp(1.45rem, 1.15rem + 1.2vw, 2.2rem);
+  --fs-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.3rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.72rem;
+
+  /* Espaço (ritmo de 8) */
+  --gutter: clamp(1rem, 0.6rem + 2.2vw, 2.75rem);
+  --section: clamp(5.5rem, 3.5rem + 9vw, 12rem);
+  --header-h: 4.5rem;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-slab: cubic-bezier(0.83, 0, 0.17, 1);
+  --dur-fast: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+  --dur-reveal: 1400ms;
+}
+
+@theme inline {
+  --color-chalk: var(--c-chalk);
+  --color-mineral: var(--c-mineral);
+  --color-sand: var(--c-sand);
+  --color-stone: var(--c-stone);
+  --color-slate: var(--c-slate);
+  --color-graphite: var(--c-graphite);
+  --color-basalt: var(--c-basalt);
+  --color-vein: var(--c-vein);
+  --color-vein-light: var(--c-vein-light);
+  --color-line: var(--c-line);
+  --color-line-inv: var(--c-line-inv);
+
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-out-expo: var(--ease-out);
+  --ease-slab: var(--ease-slab);
+  --radius-none: 0;
+  --radius-hair: 2px;
+}
+
+@layer base {
+/* ─── Base ─── */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background: var(--c-mineral);
+  color: var(--c-graphite);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection { background: var(--c-graphite); color: var(--c-chalk); }
+
+:focus-visible {
+  outline: 2px solid var(--c-vein);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible { outline-color: var(--c-vein-light); }
+
+img, video { display: block; max-width: 100%; }
+
+}
+
+@layer components {
+/* ─── Tipografia ─── */
+.t-mega, .t-display, .t-h2, .t-h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+}
+.t-mega { font-size: var(--fs-mega); line-height: 0.88; letter-spacing: -0.035em; }
+.t-display { font-size: var(--fs-display); line-height: 0.95; letter-spacing: -0.03em; }
+.t-h2 { font-size: var(--fs-h2); line-height: 1; }
+.t-h3 { font-size: var(--fs-h3); line-height: 1.1; }
+.t-lead { font-size: var(--fs-lead); line-height: 1.55; }
+.t-eyebrow {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.t-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+em.accent, .accent-italic { font-style: italic; color: inherit; }
+
+/* ─── Layout ─── */
+.wrap {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section { padding-block: var(--section); }
+
+/* Linha arquitetônica que se expande */
+.rule {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.18;
+  transform-origin: left;
+}
+
+/* ─── Botões ─── */
+.btn {
+  --bg: var(--c-graphite);
+  --fg: var(--c-chalk);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 0;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--dur-base) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-vein);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) {
+  .btn:hover::before { transform: scaleY(1); }
+}
+.btn:active { transform: translateY(1px); }
+.btn--light { --bg: var(--c-chalk); --fg: var(--c-graphite); }
+.btn--light::before { background: var(--c-sand); }
+.btn--ghost {
+  --bg: transparent;
+  --fg: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.btn--ghost::before { background: currentColor; opacity: 0.08; }
+.btn .arrow { transition: transform var(--dur-base) var(--ease-out); }
+@media (hover: hover) {
+  .btn:hover .arrow { transform: translateX(4px); }
+}
+
+/* Link editorial com sublinhado animado */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur-base) var(--ease-out);
+  padding-bottom: 2px;
+}
+.link-line:hover, .link-line:focus-visible { background-size: 100% 1px; }
+
+/* ─── Formulário ─── */
+.field { position: relative; display: grid; gap: 0.5rem; }
+.field label { font-size: var(--fs-micro); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 3.25rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--c-line-inv);
+  color: inherit;
+  font: inherit;
+  font-size: 1.05rem;
+  padding: 0.6rem 0;
+  border-radius: 0;
+  transition: border-color var(--dur-fast) linear;
+  appearance: none;
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c7ae8d' stroke-width='1.4'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.25rem center;
+  padding-right: 1.5rem;
+}
+.field select option { color: var(--c-graphite); }
+.field textarea { min-height: 7.5rem; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--c-vein-light);
+}
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  box-shadow: 0 1px 0 0 var(--c-vein-light);
+}
+.field[data-invalid="true"] input,
+.field[data-invalid="true"] select,
+.field[data-invalid="true"] textarea { border-bottom-color: #e0a58f; }
+.field .error { color: #f0bca8; font-size: var(--fs-small); }
+.field input::placeholder, .field textarea::placeholder { color: rgb(241 238 232 / 0.38); }
+
+/* ─── Mídia ─── */
+.media-frame { position: relative; overflow: hidden; background: var(--c-sand); }
+.media-frame > img, .media-frame > video { width: 100%; height: 100%; object-fit: cover; }
+.pending-tag {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-chalk);
+  background: rgb(18 20 19 / 0.62);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+.preview-mark {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  border: 1px dashed currentColor;
+  white-space: nowrap;
+}
+
+/* Scrollbar escondida da galeria horizontal (rolagem nativa mantida) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Indicador de rolagem */
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-cue { animation: scroll-cue 2.4s var(--ease-inout) infinite; }
+
+}
+
+/* O acento escuro não tem contraste em superfícies escuras: troca pela versão clara. */
+.on-dark .text-vein { color: var(--c-vein-light); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
